@@ -599,7 +599,7 @@ def render(S):
 <div class="kv"><span>🛠 Most commits</span><b>{nice_day((P.get("commits") or {}).get("d")) if T["commits"] else "n/a"} · {(P.get("commits") or {}).get("v", 0):,}</b></div>
 <div class="kv"><span>📈 Avg per active day</span><b>{fmt_n(T["tok_per_day"])} tok</b></div>
 <div class="kv"><span>⏱ Agent-hours</span><b>{T["agent_hours"]:,.0f}h</b></div>
-<div class="kv"><span>🧑‍💻 Your hands-on hours</span><b>{T["you_hours"]:,.0f}h</b></div>
+<div class="kv"><span>✋ Your hands-on hours</span><b>{T["you_hours"]:,.0f}h</b></div>
 <div class="kv"><span>📅 Favourite day</span><b>{P.get("peak_weekday") or "n/a"}</b></div></div>
 <div class="card" style="--c:var(--bad)"><div class="lbl">When you talk to it</div><div class="hours">{hours}</div>
 <div class="hl"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
