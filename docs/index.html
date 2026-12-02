@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hermes Wrapped: Ada</title><style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#06080f;color:#f3f5fb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{display:flex;justify-content:center;align-items:center;min-height:100dvh;padding:12px}
+body.embed{min-height:0;background:transparent;padding:0;justify-content:flex-start}
+.deck{position:relative;width:min(100%,440px,calc((100dvh - 24px) * 9 / 16));aspect-ratio:9/16;border-radius:22px;overflow:hidden;
+ box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer}
+body.embed .deck{width:min(100%,400px)}
+.card{position:absolute;inset:0;container-type:size;background:linear-gradient(165deg,var(--a),var(--b));opacity:0;visibility:hidden;transition:opacity .35s}
+.card.on{opacity:1;visibility:visible}
+.card::before,.card::after{content:"";position:absolute;width:12cqw;height:12cqw;z-index:2;opacity:.6}
+.card::before{top:3.2cqw;left:3.2cqw;border-top:2px solid #fff;border-left:2px solid #fff;border-top-left-radius:4cqw}
+.card::after{bottom:3.2cqw;right:3.2cqw;border-bottom:2px solid #fff;border-right:2px solid #fff;border-bottom-right-radius:4cqw}
+.blob{position:absolute;border-radius:50%;filter:blur(10cqw);opacity:.55;mix-blend-mode:screen}
+.b1{width:80cqw;height:80cqw;left:-25cqw;top:-20cqw;background:color-mix(in srgb,var(--b) 70%,#fff)}
+.b2{width:70cqw;height:70cqw;right:-30cqw;bottom:-10cqw;background:color-mix(in srgb,var(--a) 40%,#ff6bd5)}
+.on .b1{animation:drift 9s ease-in-out infinite alternate}.on .b2{animation:drift 11s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(12cqw,10cqw) scale(1.15)}}
+.inner{position:relative;z-index:1;height:100%;padding:17cqw 8cqw 14cqw;display:flex;flex-direction:column;justify-content:center;gap:3.2cqw}
+.kick{font-size:4cqw;letter-spacing:.18em;text-transform:uppercase;opacity:.8;font-weight:600}
+.hello{font-size:7cqw;font-weight:700}
+.hero{font-size:19cqw;font-weight:800;letter-spacing:-.04em;line-height:.95;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.hero.sm{font-size:10cqw;letter-spacing:-.02em;font-family:inherit;word-break:break-word}
+.hero small{font-size:7cqw;letter-spacing:0;font-weight:600;opacity:.75}
+.line{font-size:5cqw;line-height:1.35}.line.dim{opacity:.72;font-size:4.2cqw}.line b{color:#fff}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:2.5cqw;margin:2cqw 0}.stack.two{grid-template-columns:1fr 1fr}
+.stack div,.vs div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:3.5cqw;padding:3cqw}
+.stack b,.vs b{display:block;font-size:6.2cqw;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-word}
+.stack span,.vs span{font-size:3.3cqw;opacity:.75}
+.vs{display:flex;align-items:center;gap:3cqw}.vs div{flex:1}.vs .x{flex:0;background:none;border:0;opacity:.6;font-size:4cqw}
+.heat{margin:3cqw 0}.hm{display:grid;grid-template-columns:repeat(var(--w),1fr);font-size:3cqw;opacity:.7;margin-bottom:1cqw}
+.hg{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:.9cqw}
+.hg i,.legend i{aspect-ratio:1;border-radius:1cqw;background:rgba(255,255,255,.07);display:block}
+.hg i.pad{visibility:hidden}
+.l1{background:#1f5f7a!important}.l2{background:#2a8fb0!important}.l3{background:#3fc3d8!important}.l4{background:#8ff0ea!important}
+.l5{background:#fff6a8!important;box-shadow:0 0 2.5cqw #fff6a8}
+.legend{display:flex;align-items:center;gap:1.2cqw;font-size:3.2cqw;opacity:.75}.legend i{width:3.4cqw}
+.donut{width:52cqw;aspect-ratio:1;border-radius:50%;background:var(--ring);display:grid;place-items:center;align-self:center;margin:1cqw 0 2cqw;
+ -webkit-mask:radial-gradient(circle,transparent 0 0,#000 0);box-shadow:0 0 8cqw -2cqw rgba(0,0,0,.5)}
+.donut div{width:68%;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--b) 70%,#000);display:grid;place-content:center;text-align:center}
+.donut b{font-size:11cqw;font-family:ui-monospace,Menlo,Consolas,monospace}.donut span{font-size:3.4cqw;opacity:.8}
+.on .donut{animation:spin 1.1s cubic-bezier(.16,1,.3,1) both}@keyframes spin{from{transform:rotate(-120deg) scale(.6);opacity:0}}
+.kv{display:flex;justify-content:space-between;font-size:4cqw}.kv i{display:inline-block;width:2.6cqw;height:2.6cqw;border-radius:50%;margin-right:2cqw}
+.kv b{font-family:ui-monospace,Menlo,Consolas,monospace}
+.mini{display:grid;grid-template-columns:repeat(7,1fr);gap:1.4cqw;margin:2cqw 0}
+.mini i,.mini .dw{aspect-ratio:1;border-radius:1.6cqw;font-style:normal;font-size:3cqw;display:grid;place-items:center;background:rgba(255,255,255,.07);font-family:ui-monospace,Menlo,monospace}
+.mini .dw{background:none;opacity:.6;aspect-ratio:auto}.mini i.pad{visibility:hidden}
+.mini i.l1{background:rgba(255,255,255,.16)!important}.mini i.l2{background:rgba(255,255,255,.26)!important}.mini i.l3{background:rgba(255,180,200,.45)!important}
+.mini i.l4,.mini i.l5{background:rgba(255,150,180,.7)!important;box-shadow:none}
+.mini i.peak{background:#fff!important;color:#8a1f43;font-weight:800;box-shadow:0 0 5cqw #ff9fc0}
+.on .mini i.peak{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.18)}}
+.hours{display:flex;align-items:flex-end;gap:.8cqw;height:34cqw;margin-top:3cqw}
+.hours i{flex:1;height:var(--h);border-radius:1cqw 1cqw 0 0;background:linear-gradient(180deg,#b9a5ff,#5d8dff);transform-origin:bottom}
+.hours i.n{background:linear-gradient(180deg,#ff9fc0,#8b6bff)}.hours i.pk{background:linear-gradient(180deg,#fff,#ffd36b);box-shadow:0 0 4cqw #ffd36b}
+.on .hours i{animation:grow .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.35s + var(--i) * 25ms)}@keyframes grow{from{transform:scaleY(0)}}
+.hl{display:flex;justify-content:space-between;font-size:3cqw;opacity:.65;font-family:ui-monospace,Menlo,monospace}
+.bar{display:flex;align-items:center;gap:2.5cqw;font-size:3.8cqw}
+.bn{width:30cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bt{flex:1;height:2.6cqw;border-radius:2cqw;background:rgba(255,255,255,.1);overflow:hidden}
+.bt i{display:block;height:100%;width:var(--w);border-radius:2cqw;background:linear-gradient(90deg,#fff,rgba(255,255,255,.55));transform-origin:left}
+.on .bt i{animation:fill .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * 90ms + .2s)}@keyframes fill{from{transform:scaleX(0)}}
+.bv{width:13cqw;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;opacity:.85;font-size:3.5cqw}
+.traits{display:grid;gap:2.6cqw;margin-top:2cqw}
+.traits div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:3.5cqw;padding:3cqw 3.6cqw}
+.traits b{display:block;font-size:5.6cqw}.traits span{font-size:3.6cqw;opacity:.78}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw}
+.sum div{background:linear-gradient(135deg,rgba(106,168,255,.14),rgba(169,139,255,.1));border:1px solid rgba(255,255,255,.12);border-radius:3.5cqw;padding:3.2cqw}
+.sum span{display:block;font-size:3cqw;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.sum b{display:block;font-size:7.4cqw;font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:1cqw}
+.sum b.t{font-size:4.6cqw;font-family:inherit;word-break:break-word}
+[data-slug=summary] .kick{background:linear-gradient(90deg,#94bfff,#a98bff,#ff9f96);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:1;font-size:4.6cqw}
+.brand{position:absolute;z-index:2;left:8cqw;bottom:6.5cqw;font-size:2.9cqw;letter-spacing:.25em;opacity:.55}
+.rise{opacity:0}.on .rise{animation:rise .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 110ms + 80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(5cqw)}to{opacity:1;transform:none}}
+.bars{position:absolute;z-index:5;top:3.5%;left:4%;right:4%;display:flex;gap:4px}
+.bars span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+.bars i{display:block;height:100%;width:0;background:#fff}
+.hint{position:absolute;z-index:5;top:6%;right:4%;font-size:11px;opacity:.6;letter-spacing:.08em}
+.still .bars,.still .hint{display:none}
+.still .rise,.still .card *{animation:none!important;opacity:1!important}
+body.still{padding:0;display:block;min-height:0}.still .deck{width:100vw;height:100vh;border-radius:0;box-shadow:none;aspect-ratio:auto}
+@media (prefers-reduced-motion:reduce){.card *{animation:none!important}.rise{opacity:1}}
+</style></head><body><div class="deck"><div class="bars"></div><div class="hint">TAP &rarr;</div><section class="card" data-slug="intro" style="--a:#1a2350;--b:#5b2a86"><div class="blob b1"></div><div class="blob b2"></div><div class="inner"><div class="kick rise" style="--i:0">Your year with your agents</div>
+      <div class="hello rise" style="--i:1">Hey Ada.</div>
+      <div class="hero rise" style="--i:2"><span class="num" data-to="1799" data-fmt="int" data-suf="">1,799</span></div>
+      <div class="line rise" style="--i:3">sessions across <b>3</b> agent profiles, Jul 2026 to Dec 2.</div>
+      <div class="line dim rise" style="--i:5">Tap to see what they got up to. &rarr;</div></div><div class="brand">HERMES WRAPPED <b>2026</b></div></section><section class="card" data-slug="calendar" style="--a:#0d2a3a;--b:#14485e"><div class="blob b1"></div><div class="blob b2"></div><div class="inner"><div class="kick rise" style="--i:0">The calendar</div>
+      <div class="hero rise" style="--i:1"><span class="num" data-to="139" data-fmt="int" data-suf="">139</span><small> days</small></div>
+      <div class="line rise" style="--i:2">with agents at work. Your best streak ran <b>105 days</b> straight.</div>
+      <div class="heat rise" style="--i:3;--w:23"><div class="hm"><span style="grid-column:1">Jul</span><span style="grid-column:5">Aug</span><span style="grid-column:10">Sep</span><span style="grid-column:14">Oct</span><span style="grid-column:18">Nov</span><span style="grid-column:23">Dec</span></div><div class="hg"><i class="l0 pad"></i><i class="l0 pad"></i><i class="l0 pad"></i><i class="l0 pad"></i><i class="l0 pad"></i><i class="l0 pad"></i><i class="l3"></i><i class="l5"></i><i class="l1"></i><i class="l1"></i><i class="l5"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l3"></i><i class="l5"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l4"></i><i class="l4"></i><i class="l1"></i><i class="l3"></i><i class="l4"></i><i class="l3"></i><i class="l4"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l4"></i><i class="l4"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l5"></i><i class="l4"></i><i class="l2"></i><i class="l0"></i><i class="l4"></i><i class="l1"></i><i class="l3"></i><i class="l4"></i><i class="l1"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l4"></i><i class="l4"></i><i class="l1"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l3"></i><i class="l5"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l3"></i><i class="l0"></i><i class="l1"></i><i class="l4"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l4"></i><i class="l4"></i><i class="l2"></i><i class="l2"></i><i class="l5"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l3"></i><i class="l4"></i><i class="l4"></i><i class="l3"></i><i class="l0"></i><i class="l0"></i><i class="l4"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l5"></i><i class="l1"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l4"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l4"></i><i class="l4"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l5"></i><i class="l2"></i><i class="l0"></i></div></div>
+      <div class="legend rise" style="--i:4">less <i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i> more tokens</div></div><div class="brand">HERMES WRAPPED <b>2026</b></div></section><section class="card" data-slug="tokens" style="--a:#2a1458;--b:#6b2fb3"><div class="blob b1"></div><div class="blob b2"></div><div class="inner"><div class="kick rise" style="--i:0">Tokens processed</div>
+      <div class="hero rise" style="--i:1"><span class="num" data-to="1553570788" data-fmt="short" data-suf="">1.6B</span></div>
+      <div class="line rise" style="--i:2">That is <b>1,992</b> readings of <i>War and Peace</i>.</div>
+      <div class="stack rise" style="--i:3">
+        <div><b>1.4B</b><span>re-read from cache</span></div>
+        <div><b>92.0M</b><span>fresh</span></div>
+        <div><b>8.4M</b><span>written by agents</span></div></div>
+      <div class="line dim rise" style="--i:5">93% cache hits. Memory is cheaper than thinking.</div></div><div class="brand">HERMES WRAPPED <b>2026</b></div></section><section class="card" data-slug="throughput" style="--a:#062f2a;--b:#0f6b57"><div class="blob b1"></div><div class="blob b2"></div><div class="inner"><div class="kick rise" style="--i:0">Throughput</div>
+      <div class="hero rise" style="--i:1"><span class="num" data-to="1244349.8502202644" data-fmt="short" data-suf="">1.2M</span></div>
+      <div class="line rise" style="--i:2">tokens per agent-hour.</div>
+      <div class="vs rise" style="--i:3"><div><b><span class="num" data-to="1248.5" data-fmt="int" data-suf="h">1,248h</span></b><span>agents busy</span></div>
+        <div class="x">vs</div><div><b><span class="num" data-to="333.0833333333333" data-fmt="int" data-suf="h">333h</span></b><span>you hands-on</span></div></div>
+      <div class="line dim rise" style="--i:5">Roughly <b>70 novels</b> of output. Nobody will read them.</div></div><div class="brand">HERMES WRAPPED <b>2026</b></div></section><section class="card" data-slug="types" style="--a:#33210a;--b:#7a4a12"><div class="blob b1"></div><div class="blob b2"></div><div class="inner"><div class="kick rise" style="--i:0">Type of session</div>
+      <div class="donut rise" style="--i:1;--ring:conic-gradient(#6aa8ff 0.00% 33.57%, #e6b872 33.57% 66.20%, #a98bff 66.20% 88.10%, #78d0a4 88.10% 94.11%, #ff9f96 94.11% 100.00%)"><div><b>34%</b><span>were you</span></div></div>
+      <div class="line rise" style="--i:2">The rest was your crew working without you.</div><div class="kv rise" style="--i:3"><span><i style="background:#6aa8ff"></i>Chats with you</span><b>604</b></div><div class="kv rise" style="--i:4"><span><i style="background:#e6b872"></i>Night crew</span><b>587</b></div><div class="kv rise" style="--i:5"><span><i style="background:#a98bff"></i>Kanban workers</span><b>394</b></div><div class="kv rise" style="--i:6"><span><i style="background:#78d0a4"></i>Subagents</span><b>108</b></div><div class="kv rise" style="--i:7"><span><i style="background:#ff9f96"></i>One-shots</span><b>106</b></div></div><div class="brand">HERMES WRAPPED <b>2026</b></div></section><section class="card" data-slug="record" style="--a:#3b0d1f;--b:#8a1f43"><div class="blob b1"></div><div class="blob b2"></div><div class="inner"><div class="kick rise" style="--i:0">Your biggest day</div>
+          <div class="hero sm rise" style="--i:1">Friday, Oct 9</div>
+          <div class="mini rise" style="--i:2"><div class="dw">M</div><div class="dw">T</div><div class="dw">W</div><div class="dw">T</div><div class="dw">F</div><div class="dw">S</div><div class="dw">S</div><i class="pad"></i><i class="pad"></i><i class="pad"></i><i class="l3">1</i><i class="l2">2</i><i class="l1">3</i><i class="l0">4</i><i class="l4">5</i><i class="l4">6</i><i class="l3">7</i><i class="l1">8</i><i class="l5 peak">9</i><i class="l1">10</i><i class="l0">11</i><i class="l1">12</i><i class="l3">13</i><i class="l4">14</i><i class="l4">15</i><i class="l3">16</i><i class="l0">17</i><i class="l0">18</i><i class="l4">19</i><i class="l3">20</i><i class="l2">21</i><i class="l2">22</i><i class="l1">23</i><i class="l2">24</i><i class="l3">25</i><i class="l3">26</i><i class="l2">27</i><i class="l2">28</i><i class="l1">29</i><i class="l2">30</i><i class="l1">31</i></div>
+          <div class="stack two rise" style="--i:3"><div><b>31.9M</b><span>tokens</span></div><div><b>31</b><span>sessions</span></div>
+          <div><b>4</b><span>commits</span></div><div><b>51</b><span>msgs from you</span></div></div></div><div class="brand">HERMES WRAPPED <b>2026</b></div></section><section class="card" data-slug="hours" style="--a:#0f1840;--b:#283d9e"><div class="blob b1"></div><div class="blob b2"></div><div class="inner"><div class="kick rise" style="--i:0">When you talk to it</div>
+      <div class="hero rise" style="--i:1">13:00</div>
+      <div class="line rise" style="--i:2">is your peak hour. Lunch-break hacker.</div>
+      <div class="hours rise" style="--i:3"><i class="n" style="--h:36%;--i:0"></i><i class="n" style="--h:37%;--i:1"></i><i class="n" style="--h:35%;--i:2"></i><i class="n" style="--h:17%;--i:3"></i><i class="n" style="--h:3%;--i:4"></i><i class="" style="--h:3%;--i:5"></i><i class="" style="--h:3%;--i:6"></i><i class="" style="--h:3%;--i:7"></i><i class="" style="--h:3%;--i:8"></i><i class="" style="--h:25%;--i:9"></i><i class="" style="--h:59%;--i:10"></i><i class="" style="--h:71%;--i:11"></i><i class="" style="--h:95%;--i:12"></i><i class=" pk" style="--h:100%;--i:13"></i><i class="" style="--h:87%;--i:14"></i><i class="" style="--h:88%;--i:15"></i><i class="" style="--h:83%;--i:16"></i><i class="" style="--h:55%;--i:17"></i><i class="" style="--h:22%;--i:18"></i><i class="" style="--h:5%;--i:19"></i><i class="" style="--h:21%;--i:20"></i><i class="" style="--h:49%;--i:21"></i><i class="n" style="--h:57%;--i:22"></i><i class="n" style="--h:56%;--i:23"></i></div><div class="hl rise" style="--i:3"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>11p</span></div>
+      <div class="line dim rise" style="--i:5">Favourite day: <b>Tue</b> · 24% of messages after 10pm.</div></div><div class="brand">HERMES WRAPPED <b>2026</b></div></section><section class="card" data-slug="crew" style="--a:#1c1047;--b:#4c2a9a"><div class="blob b1"></div><div class="blob b2"></div><div class="inner"><div class="kick rise" style="--i:0">The crew</div>
+      <div class="hero sm rise" style="--i:1">default</div>
+      <div class="line rise" style="--i:2">led the crew of <b>3</b> profiles.</div><div class="bar rise " style="--i:3;--w:100.0%"><span class="bn">default</span><span class="bt"><i></i></span><span class="bv">802</span></div><div class="bar rise " style="--i:4;--w:73.2%"><span class="bn">nightwatch</span><span class="bt"><i></i></span><span class="bv">587</span></div><div class="bar rise " style="--i:5;--w:51.1%"><span class="bn">alphabot</span><span class="bt"><i></i></span><span class="bv">410</span></div></div><div class="brand">HERMES WRAPPED <b>2026</b></div></section><section class="card" data-slug="models" style="--a:#05263f;--b:#0c5f8f"><div class="blob b1"></div><div class="blob b2"></div><div class="inner"><div class="kick rise" style="--i:0">Main model</div>
+      <div class="hero sm rise" style="--i:1">qwen3-coder</div>
+      <div class="line rise" style="--i:2">carried <b>26%</b> of tokens among your top models.</div><div class="bar rise " style="--i:3;--w:94.0%"><span class="bn">qwen3-coder</span><span class="bt"><i></i></span><span class="bv">400M</span></div><div class="bar rise " style="--i:4;--w:100.0%"><span class="bn">gpt-5</span><span class="bt"><i></i></span><span class="bv">425M</span></div><div class="bar rise " style="--i:5;--w:90.4%"><span class="bn">deepseek-v4-flash</span><span class="bt"><i></i></span><span class="bv">384M</span></div><div class="bar rise " style="--i:6;--w:81.0%"><span class="bn">claude-sonnet-4.5</span><span class="bt"><i></i></span><span class="bv">344M</span></div></div><div class="brand">HERMES WRAPPED <b>2026</b></div></section><section class="card" data-slug="tools" style="--a:#3a2606;--b:#94600f"><div class="blob b1"></div><div class="blob b2"></div><div class="inner"><div class="kick rise" style="--i:0">Top tools</div>
+      <div class="hero sm rise" style="--i:1">patch</div>
+      <div class="line rise" style="--i:2">was called <b>1.3K</b> times. 17.8K tool calls in all.</div><div class="bar rise " style="--i:3;--w:100.0%"><span class="bn">patch</span><span class="bt"><i></i></span><span class="bv">1.3K</span></div><div class="bar rise " style="--i:4;--w:98.2%"><span class="bn">web_search</span><span class="bt"><i></i></span><span class="bv">1.3K</span></div><div class="bar rise " style="--i:5;--w:97.5%"><span class="bn">terminal</span><span class="bt"><i></i></span><span class="bv">1.3K</span></div><div class="bar rise " style="--i:6;--w:96.6%"><span class="bn">browser_navigate</span><span class="bt"><i></i></span><span class="bv">1.3K</span></div><div class="bar rise " style="--i:7;--w:94.4%"><span class="bn">write_file</span><span class="bt"><i></i></span><span class="bv">1.2K</span></div><div class="bar rise " style="--i:8;--w:94.0%"><span class="bn">read_file</span><span class="bt"><i></i></span><span class="bv">1.2K</span></div>
+      <div class="line dim rise" style="--i:9">Most loaded skill: <b>plan</b> (709x)</div></div><div class="brand">HERMES WRAPPED <b>2026</b></div></section><section class="card" data-slug="git" style="--a:#06301c;--b:#137a45"><div class="blob b1"></div><div class="blob b2"></div><div class="inner"><div class="kick rise" style="--i:0">Shipped</div>
+          <div class="hero rise" style="--i:1"><span class="num" data-to="367" data-fmt="int" data-suf="">367</span></div>
+          <div class="line rise" style="--i:2">commits in <b>3</b> repos. <b>+33.8K</b> / <b>-0</b> lines.</div>
+          <div class="bar rise " style="--i:3;--w:100.0%"><span class="bn">drone-telemetry</span><span class="bt"><i></i></span><span class="bv">180</span></div><div class="bar rise " style="--i:4;--w:92.2%"><span class="bn">rocket-blog</span><span class="bt"><i></i></span><span class="bv">166</span></div><div class="bar rise " style="--i:5;--w:11.7%"><span class="bn">dotfiles</span><span class="bt"><i></i></span><span class="bv">21</span></div>
+          <div class="line dim rise" style="--i:9">Ada Demo wrote 100% of them.</div></div><div class="brand">HERMES WRAPPED <b>2026</b></div></section><section class="card" data-slug="marathon" style="--a:#2d0f0f;--b:#8c2b1c"><div class="blob b1"></div><div class="blob b2"></div><div class="inner"><div class="kick rise" style="--i:0">The marathon</div>
+          <div class="hero rise" style="--i:1"><span class="num" data-to="3.5" data-fmt="dec" data-suf="h">3.5h</span></div>
+          <div class="line rise" style="--i:2">of active time in one session.</div>
+          <div class="stack rise" style="--i:3"><div><b>59</b><span>messages</span></div><div><b>claude-sonnet-4.5</b><span>chats with you</span></div></div>
+          <div class="line rise" style="--i:5">Latest night: a message at <b>04:44</b> on Jul 17. Go to bed.</div></div><div class="brand">HERMES WRAPPED <b>2026</b></div></section><section class="card" data-slug="persona" style="--a:#120c2e;--b:#7a1f8f"><div class="blob b1"></div><div class="blob b2"></div><div class="inner"><div class="kick rise" style="--i:0">Your agent persona</div>
+      <div class="hero sm rise" style="--i:1">The Solo Pilot</div>
+      <div class="traits"><div class="rise" style="--i:2"><b>Night Owl</b><span>24% of your messages after 10pm</span></div><div class="rise" style="--i:3"><b>Hands-On</b><span>66% of sessions ran without you</span></div><div class="rise" style="--i:4"><b>Solo Pilot</b><span>3 agent profiles on duty</span></div><div class="rise" style="--i:5"><b>Thinker</b><span>2.6 commits per active day</span></div></div></div><div class="brand">HERMES WRAPPED <b>2026</b></div></section><section class="card" data-slug="summary" style="--a:#0a0d16;--b:#1b2236"><div class="blob b1"></div><div class="blob b2"></div><div class="inner"><div class="kick rise" style="--i:0">Ada's Hermes Wrapped</div>
+      <div class="sum">
+        <div class="rise" style="--i:1"><span>Sessions</span><b>1,799</b></div>
+        <div class="rise" style="--i:2"><span>Tokens</span><b>1.6B</b></div>
+        <div class="rise" style="--i:3"><span>Active days</span><b>139</b></div>
+        <div class="rise" style="--i:4"><span>Commits</span><b>367</b></div>
+        <div class="rise" style="--i:5"><span>Top model</span><b class="t">qwen3-coder</b></div>
+        <div class="rise" style="--i:6"><span>Top profile</span><b class="t">default</b></div>
+        <div class="rise" style="--i:7"><span>Biggest day</span><b class="t">Oct 9</b></div>
+        <div class="rise" style="--i:8"><span>Persona</span><b class="t">Solo Pilot</b></div>
+      </div><div class="line dim rise" style="--i:9">Jul 2026 to Dec 2. Counts only, no prompts.</div></div><div class="brand">HERMES WRAPPED <b>2026</b></div></section></div><script>
+const q=new URLSearchParams(location.search);const still=q.has('still');
+if(window.self!==window.top)document.body.classList.add('embed');if(still)document.body.classList.add('still');
+const cards=[...document.querySelectorAll('.card')];const deck=document.querySelector('.deck');
+const bars=document.querySelector('.bars');bars.innerHTML=cards.map(()=>'<span><i></i></span>').join('');
+const fills=[...bars.querySelectorAll('i')];const DUR=6500;let idx=Math.min(cards.length-1,+(q.get('card')||1)-1),t0=0,paused=false,acc=0;
+const short=n=>{const u=[[1e12,'T'],[1e9,'B'],[1e6,'M'],[1e3,'K']];for(const[d,s]of u)if(n>=d){const v=n/d;return(v<100?v.toFixed(1):v.toFixed(0))+s}return Math.round(n)+''};
+const F={short,int:n=>Math.round(n).toLocaleString('en-US'),dec:n=>n.toFixed(1)};
+function count(c){c.querySelectorAll('.num').forEach(el=>{const to=+el.dataset.to,f=F[el.dataset.fmt],suf=el.dataset.suf||'',st=performance.now();
+ const tick=now=>{const p=Math.min(1,(now-st)/1100),k=1-Math.pow(1-p,3);el.textContent=f(to*k)+suf;if(p<1&&cards[idx]===c)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
+function show(i){idx=(i+cards.length)%cards.length;cards.forEach((c,j)=>c.classList.toggle('on',j===idx));
+ fills.forEach((f,j)=>f.style.width=j<idx?'100%':'0');acc=0;t0=performance.now();if(!still)count(cards[idx])}
+function loop(now){if(!paused){const p=Math.min(1,(acc+now-t0)/DUR);fills[idx].style.width=(p*100)+'%';if(p>=1){if(idx<cards.length-1)show(idx+1);else{paused=true}}}requestAnimationFrame(loop)}
+function pause(v){if(v===paused)return;if(v){acc+=performance.now()-t0}else{t0=performance.now()}paused=v}
+let downAt=0;deck.addEventListener('pointerdown',()=>{downAt=performance.now();pause(true)});
+deck.addEventListener('pointerup',ev=>{const held=performance.now()-downAt>250;pause(false);if(held)return;
+ const r=deck.getBoundingClientRect();(ev.clientX-r.left<r.width*.3)?show(idx-1):show(idx+1)});
+document.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight')show(idx+1);if(ev.key==='ArrowLeft')show(idx-1);if(ev.key===' '){ev.preventDefault();pause(!paused)}});
+show(idx);if(!still)requestAnimationFrame(loop);document.body.dataset.ready=cards.length;
+</script></body></html>

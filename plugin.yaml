@@ -1,0 +1,46 @@
+name: hermes-wrapped
+version: 0.1.0
+manifest_version: 2
+api_version: 1
+requires_hermes: ">=0.22.2"
+description: "Your Hermes agent fleet as a tap-through story deck (14 cards, 1080x1920) and a month-by-month calendar page: sessions, tokens, throughput, session types, record days, hours, crew, models, tools and git commits. Reads every state.db (default + profiles) read-only and runs git log locally. Names hidden by default. No network, no model calls, standard library only."
+author: TheShaker
+license: MIT
+homepage: https://github.com/TheShaker/hermes-wrapped
+tags: [fun, stats, wrapped, calendar, story, share-card, local-only]
+config_schema:
+  name:
+    type: str
+    default: ""
+    label: "Name on the cards"
+    description: "Empty = no name."
+  show_names:
+    type: bool
+    default: false
+    label: "Show real profile, repo, author and skill names"
+    description: "Off by default: names often reveal clients, employers or private projects."
+  redact:
+    type: list
+    default: []
+    label: "Words to mask"
+    description: "Masked as *** wherever a name is shown."
+  git_roots:
+    type: list
+    default: []
+    label: "Extra git folders"
+    description: "Folders whose child repos are scanned too. Repos your sessions ran in are always scanned."
+  exclude_repos:
+    type: list
+    default: []
+    label: "Repos to skip"
+    description: "Skip repos whose name contains any of these."
+  timezone:
+    type: str
+    default: ""
+    label: "Timezone"
+    description: "IANA name such as America/New_York. Empty = this machine's local time."
+  browser_path:
+    type: str
+    default: ""
+    label: "Headless browser for PNG"
+    description: "Empty = search for Chrome, Chromium, Edge or Brave."

@@ -1,0 +1,115 @@
+# hermes-wrapped
+
+**Your [Hermes Agent](https://github.com/NousResearch/hermes-agent) fleet, wrapped.** A tap-through story deck (14 cards,
+YouTube/Spotify-recap style) and a month-by-month calendar page, built from your own local history.
+
+**[▶ Live demo (synthetic data)](https://theshaker.github.io/hermes-wrapped/)** · [calendar view](https://theshaker.github.io/hermes-wrapped/calendar.html)
+
+![story cards](docs/cards.png)
+
+- **Story deck:** intro, calendar heatmap, tokens, throughput, session types, your biggest day, when you talk to it,
+  the crew (profiles), main model, top tools, git, the marathon, persona, summary. Tap or use arrow keys, hold to
+  pause, auto-advances. Every card also exports as a 1080x1920 PNG ready to post.
+- **Calendar page:** every month as a heatmap you can switch between tokens, sessions, commits and your own
+  messages, with record days marked 🔥 🚀 🛠 🌙.
+- **Fleet-wide:** reads the default profile **and every profile** under `profiles/`, counting each session once.
+- **Git:** counts your commits in the repos your sessions ran in, plus any folders you point it at.
+
+## Quick start
+
+```bash
+git clone https://github.com/TheShaker/hermes-wrapped
+cd hermes-wrapped
+python3 hermes_wrapped.py --name "Your Name"
+```
+
+Python 3.9+, standard library only, nothing to install. Outputs go to `~/.hermes/plugin-data/hermes-wrapped/`:
+
+| File | What |
+|---|---|
+| `wrapped-all-<date>-story.html` | the tap-through deck: open it in any browser, or on your phone |
+| `wrapped-all-<date>-story/NN-*.png` | one 1080x1920 image per card |
+| `wrapped-all-<date>.html` / `.png` | the calendar page |
+| `wrapped-all-<date>.json` | the numbers, if you want to build your own |
+
+PNGs need a local Chrome, Chromium, Edge or Brave. It is found automatically on Linux, macOS and Windows, or you
+can pass `--browser PATH`. Without one you still get the HTML.
+
+No Hermes history handy? Try it on fake data:
+
+```bash
+python3 scripts/demo_home.py .demo
+python3 hermes_wrapped.py --home .demo/hermes --show-names --name Ada
+```
+
+## Flags worth knowing
+
+```bash
+python3 hermes_wrapped.py --period year --year 2026      # also: --period month | week | all (default)
+python3 hermes_wrapped.py --since 2026-09-01 --until 2026-11-30
+python3 hermes_wrapped.py --format story                 # or: calendar | both (default)
+python3 hermes_wrapped.py --metric commits               # which calendar the calendar PNG shows
+python3 hermes_wrapped.py --tz America/New_York          # days and hours in this timezone
+python3 hermes_wrapped.py --git-root ~/code              # also scan repos under ~/code
+python3 hermes_wrapped.py --author me@work.com           # also count this email's commits
+python3 hermes_wrapped.py --from-json <file>.json        # re-render without rescanning
+python3 hermes_wrapped.py --help                         # everything else
+```
+
+## Privacy
+
+Built to be shared, so the defaults are conservative:
+
+- **Counts only.** No prompts, no message text, no session titles, no dollar figures, ever. The test suite plants
+  marker strings in titles and messages and fails if they reach any output.
+- **Names hidden by default.** Profiles show as `agent #1`, repos as `project #1`, git authors as `author #1`, and
+  skill names are left out. Add `--show-names` when you are happy to share them.
+- `--redact WORD` masks a word anywhere a name appears (client, employer, codename). `--exclude-repo TEXT` skips
+  a repo entirely.
+- **Only your commits.** Git stats count commits whose author email matches your `git config user.email` (global or
+  per repo) plus any `--author`, so a cloned upstream project does not count as your work. `--all-authors` turns
+  this off. Commits over 20K changed lines (vendored deps, lockfiles, data dumps) are counted but kept out of the
+  line totals.
+
+**Disclosure:** reads `state.db` files read-only (`mode=ro`) and never writes to them. Runs `git log` and
+`git config` locally. Starts a local headless browser only to make PNGs (`--no-png` to skip). No network calls, no
+model calls, no telemetry. Writes only to the output folder.
+
+## As a Hermes plugin
+
+The repo is also a Hermes plugin (same code):
+
+```bash
+git clone https://github.com/TheShaker/hermes-wrapped "${HERMES_HOME:-$HOME/.hermes}/plugins/hermes-wrapped"
+hermes plugins enable hermes-wrapped
+hermes wrapped-deck --name "Your Name"       # terminal, with PNGs
+/wrapped-deck                                # any chat: 2026 | month | week | all | names
+```
+
+The plugin settings (`name`, `show_names`, `redact`, `git_roots`, `exclude_repos`, `timezone`, `browser_path`)
+mirror the flags. The commands are called `wrapped-deck` so they do not collide with
+[devpras22/hermes-wrapped](https://github.com/devpras22/hermes-wrapped)'s `/wrapped`. Both plugins use the folder
+name `hermes-wrapped`, so clone this one under another folder name if you want both installed.
+
+## How the numbers work
+
+- **Tokens processed** = input + output + cache read + cache write, summed per session. Cache reads usually dominate
+  agent workloads, so "fresh" (input + output) is shown alongside.
+- **Agent-hours** = distinct 5-minute windows with any message, across the fleet. **Your hands-on hours** = the same,
+  counting only your own messages in interactive sessions.
+- **Longest session** is active time, not wall clock, because resumed chats can span months.
+- **Session types:** desktop/TUI/web/CLI/Telegram are "chats with you", plus kanban workers, cron ("night crew"),
+  subagents and one-shots.
+
+## Development
+
+```bash
+python3 -m unittest discover -s tests -v    # synthetic Hermes home, no real data touched
+```
+
+CI runs on Linux, macOS and Windows with Python 3.9 and 3.13. Related projects:
+[year-wrapped](https://github.com/MadeByBrain/hermes-extensions/tree/main/plugins/year-wrapped) (story cards with
+personas and word of the year) and devpras22's [hermes-wrapped](https://github.com/devpras22/hermes-wrapped) (a weekly
+video).
+
+MIT licensed.
