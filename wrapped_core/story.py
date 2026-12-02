@@ -235,7 +235,8 @@ body.embed{min-height:0;background:transparent;padding:0;justify-content:flex-st
  background:linear-gradient(165deg,var(--a),var(--b));box-shadow:0 0 0 1px rgba(255,255,255,.06)}
 html:not(.js) body{align-items:flex-start}
 html:not(.js) .bars,html:not(.js) .hint{display:none}
-/* With script (html.js, set in <head>): one card at a time, tap through. */
+/* With script (html.js, set by the first script): one card at a time, tap through. Never write a tag in this CSS:
+   DOMPurify drops a whole style block whose text looks like markup, and the Desktop preview runs it. */
 .js .deck{display:block;width:min(100%,440px,calc((100dvh - 24px) * 9 / 16));aspect-ratio:9/16;border-radius:22px;overflow:hidden;
  box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer}
 .js body.embed .deck{width:min(100%,400px)}

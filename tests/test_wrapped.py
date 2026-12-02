@@ -184,6 +184,8 @@ class WrappedTest(unittest.TestCase):
                 if re.search(r"(^|\s)\.(card|rise)\b", part):
                     self.assertTrue(part.startswith(".js ") or ".still" in part, f"hides without script: {part}")
         self.assertIn('classList.add("js")', page[:page.index("<style>")])
+        # DOMPurify (the Desktop preview's sanitizer) drops a whole <style> whose text looks like markup.
+        self.assertIsNone(re.search(r"<[/\w!]", css[len("<style>"):]), "tag-like text inside <style>")
 
     def test_md_is_portable(self):
         self.assertEqual(engine.md("2026-11-06"), "Nov 6")
