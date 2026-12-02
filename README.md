@@ -1,4 +1,4 @@
-# hermes-wrapped
+# hermes-wrapped-recap
 
 **Your [Hermes Agent](https://github.com/NousResearch/hermes-agent) fleet, wrapped.** A tap-through story deck (14 cards,
 YouTube/Spotify-recap style) and a month-by-month calendar page, built from your own local history.
@@ -21,15 +21,18 @@ Install it where Hermes runs. If you use the Desktop app against a remote backen
 means the backend machine, not your laptop: the history (`state.db`) lives with the backend.
 
 ```bash
-git clone https://github.com/TheShaker/hermes-wrapped "${HERMES_HOME:-$HOME/.hermes}/plugins/hermes-wrapped"
-hermes plugins enable hermes-wrapped
+hermes plugins install TheShaker/hermes-wrapped
+hermes plugins enable hermes-wrapped-recap
 ```
+
+It installs as `hermes-wrapped-recap` (folder, settings and output all use that name), so it sits happily next to
+[devpras22/hermes-wrapped](https://github.com/devpras22/hermes-wrapped), the weekly-video plugin.
 
 Then, from any chat (Desktop, TUI, Telegram, ...):
 
 | Command | What you get |
 |---|---|
-| `/hermes-wrapped:wrapped` | the agent builds the deck and **attaches the files to the chat**, so it works from any device |
+| `/hermes-wrapped-recap:wrapped` | the agent builds the deck and **attaches the files to the chat**, so it works from any device |
 | `/wrapped-deck` | builds it instantly and replies with the file paths on the Hermes machine (no model call) |
 | `hermes wrapped-deck --name "Your Name"` | in a terminal on the Hermes machine, with PNGs |
 
@@ -37,11 +40,10 @@ Both chat commands take `2026` (a year), `month`, `week`, `all` (default) and `n
 also just ask in words ("my wrapped for 2026, as PNG cards"). The plugin settings (`name`, `show_names`, `redact`,
 `git_roots`, `exclude_repos`, `timezone`, `browser_path`) mirror the flags below.
 
-The commands are called `wrapped-deck` so they do not collide with
-[devpras22/hermes-wrapped](https://github.com/devpras22/hermes-wrapped)'s `/wrapped`. Both plugins use the folder
-name `hermes-wrapped`, so clone this one under another folder name if you want both installed.
+The commands are called `wrapped-deck` so they do not collide with devpras22's `/wrapped`. Settings live under
+`plugins.entries.hermes-wrapped-recap` in `config.yaml`.
 
-Outputs go to `~/.hermes/plugin-data/hermes-wrapped/`:
+Outputs go to `~/.hermes/plugin-data/hermes-wrapped-recap/`:
 
 | File | What |
 |---|---|
@@ -115,7 +117,7 @@ Built to be shared, so the defaults are conservative:
 
 **Disclosure:** reads `state.db` files read-only (`mode=ro`) and never writes to them. Runs `git log` and
 `git config` locally. Starts a local headless browser only to make PNGs (`--no-png` to skip). No network calls, no
-model calls, no telemetry. Writes only to the output folder. `/hermes-wrapped:wrapped` is an ordinary turn of your own agent: it runs
+model calls, no telemetry. Writes only to the output folder. `/hermes-wrapped-recap:wrapped` is an ordinary turn of your own agent: it runs
 the same local command and attaches the HTML files it wrote, so your model sees only the command's short report (one summary line and the
 file paths), never your sessions or messages.
 
