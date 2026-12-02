@@ -15,15 +15,33 @@ YouTube/Spotify-recap style) and a month-by-month calendar page, built from your
 - **Fleet-wide:** reads the default profile **and every profile** under `profiles/`, counting each session once.
 - **Git:** counts your commits in the repos your sessions ran in, plus any folders you point it at.
 
-## Quick start
+## Quick start (Hermes plugin, recommended)
+
+Install it where Hermes runs. If you use the Desktop app against a remote backend (a VM, server or cloud), that
+means the backend machine, not your laptop: the history (`state.db`) lives with the backend.
 
 ```bash
-git clone https://github.com/TheShaker/hermes-wrapped
-cd hermes-wrapped
-python3 hermes_wrapped.py --name "Your Name"
+git clone https://github.com/TheShaker/hermes-wrapped "${HERMES_HOME:-$HOME/.hermes}/plugins/hermes-wrapped"
+hermes plugins enable hermes-wrapped
 ```
 
-Python 3.9+, standard library only, nothing to install. Outputs go to `~/.hermes/plugin-data/hermes-wrapped/`:
+Then, from any chat (Desktop, TUI, Telegram, ...):
+
+| Command | What you get |
+|---|---|
+| `/hermes-wrapped:wrapped` | the agent builds the deck and **attaches the files to the chat**, so it works from any device |
+| `/wrapped-deck` | builds it instantly and replies with the file paths on the Hermes machine (no model call) |
+| `hermes wrapped-deck --name "Your Name"` | in a terminal on the Hermes machine, with PNGs |
+
+Both chat commands take `2026` (a year), `month`, `week`, `all` (default) and `names`; with the agent version you can
+also just ask in words ("my wrapped for 2026, as PNG cards"). The plugin settings (`name`, `show_names`, `redact`,
+`git_roots`, `exclude_repos`, `timezone`, `browser_path`) mirror the flags below.
+
+The commands are called `wrapped-deck` so they do not collide with
+[devpras22/hermes-wrapped](https://github.com/devpras22/hermes-wrapped)'s `/wrapped`. Both plugins use the folder
+name `hermes-wrapped`, so clone this one under another folder name if you want both installed.
+
+Outputs go to `~/.hermes/plugin-data/hermes-wrapped/`:
 
 | File | What |
 |---|---|
@@ -32,8 +50,30 @@ Python 3.9+, standard library only, nothing to install. Outputs go to `~/.hermes
 | `wrapped-all-<date>.html` / `.png` | the calendar page |
 | `wrapped-all-<date>.json` | the numbers, if you want to build your own |
 
-PNGs need a local Chrome, Chromium, Edge or Brave. It is found automatically on Linux, macOS and Windows, or you
-can pass `--browser PATH`. Without one you still get the HTML.
+PNGs need a Chrome, Chromium, Edge or Brave on the Hermes machine. It is found automatically on Linux, macOS and
+Windows, or you can set `browser_path` / pass `--browser PATH`. Without one you still get the HTML.
+
+## Run it standalone (no install, or offline)
+
+The same code runs as a plain script. Python 3.9+, standard library only:
+
+```bash
+git clone https://github.com/TheShaker/hermes-wrapped
+cd hermes-wrapped
+python3 hermes_wrapped.py --name "Your Name"
+```
+
+It reads the Hermes home on **this** machine (`HERMES_HOME`, else `%LOCALAPPDATA%\hermes` on Windows, else
+`~/.hermes`). If your history lives on a remote backend, either run it there or copy the backend's `state.db`
+(plus `profiles/<name>/state.db` for other profiles, same layout) into a folder and point at it:
+
+```bash
+scp you@backend:~/.hermes/state.db ./hermes-copy/state.db
+python3 hermes_wrapped.py --home ./hermes-copy --period year --year 2026
+```
+
+Git stats only cover repos on the machine you run it on. When nothing is found, the message says whether there was
+no `state.db`, an empty one, or just nothing in the period you picked.
 
 No Hermes history handy? Try it on fake data:
 
@@ -43,6 +83,8 @@ python3 hermes_wrapped.py --home .demo/hermes --show-names --name Ada
 ```
 
 ## Flags worth knowing
+
+The same flags work for `hermes wrapped-deck` and `python3 hermes_wrapped.py`.
 
 ```bash
 python3 hermes_wrapped.py --period year --year 2026      # also: --period month | week | all (default)
@@ -73,23 +115,9 @@ Built to be shared, so the defaults are conservative:
 
 **Disclosure:** reads `state.db` files read-only (`mode=ro`) and never writes to them. Runs `git log` and
 `git config` locally. Starts a local headless browser only to make PNGs (`--no-png` to skip). No network calls, no
-model calls, no telemetry. Writes only to the output folder.
-
-## As a Hermes plugin
-
-The repo is also a Hermes plugin (same code):
-
-```bash
-git clone https://github.com/TheShaker/hermes-wrapped "${HERMES_HOME:-$HOME/.hermes}/plugins/hermes-wrapped"
-hermes plugins enable hermes-wrapped
-hermes wrapped-deck --name "Your Name"       # terminal, with PNGs
-/wrapped-deck                                # any chat: 2026 | month | week | all | names
-```
-
-The plugin settings (`name`, `show_names`, `redact`, `git_roots`, `exclude_repos`, `timezone`, `browser_path`)
-mirror the flags. The commands are called `wrapped-deck` so they do not collide with
-[devpras22/hermes-wrapped](https://github.com/devpras22/hermes-wrapped)'s `/wrapped`. Both plugins use the folder
-name `hermes-wrapped`, so clone this one under another folder name if you want both installed.
+model calls, no telemetry. Writes only to the output folder. `/hermes-wrapped:wrapped` is an ordinary turn of your own agent: it runs
+the same local command and attaches the HTML files it wrote, so your model sees only the command's short report (one summary line and the
+file paths), never your sessions or messages.
 
 ## How the numbers work
 
@@ -107,7 +135,7 @@ name `hermes-wrapped`, so clone this one under another folder name if you want b
 python3 -m unittest discover -s tests -v    # synthetic Hermes home, no real data touched
 ```
 
-CI runs on Linux, macOS and Windows with Python 3.9 and 3.13. Related projects:
+CI runs on Linux, macOS and Windows with Python 3.9 (3.10 on Linux) and 3.13. Related projects:
 [year-wrapped](https://github.com/MadeByBrain/hermes-extensions/tree/main/plugins/year-wrapped) (story cards with
 personas and word of the year) and devpras22's [hermes-wrapped](https://github.com/devpras22/hermes-wrapped) (a weekly
 video).

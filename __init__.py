@@ -6,6 +6,7 @@ and (terminal command only) a local headless browser for PNGs. No network, no mo
 import argparse
 import logging
 import re
+from pathlib import Path
 
 from .wrapped_core import engine
 
@@ -53,7 +54,11 @@ USAGE = ("/wrapped-deck            all time: story deck + calendar page (HTML)\n
          "/wrapped-deck 2026       a calendar year\n"
          "/wrapped-deck month      last 31 days (also: week)\n"
          "/wrapped-deck names      show real profile/repo names\n"
+         "/hermes-wrapped:wrapped  same, but the agent attaches the files to the chat\n"
          "PNG cards: run 'hermes wrapped-deck' in a terminal.")
+
+ATTACH_HINT = ("\nFiles are on the machine Hermes runs on. To get them attached here, "
+               "use /hermes-wrapped:wrapped (same arguments).")
 
 
 def slash_wrapped(raw_args="", **_kw):
@@ -70,7 +75,7 @@ def slash_wrapped(raw_args="", **_kw):
             elif t in ("names", "show-names"):
                 argv.append("--show-names")
         a = _apply_config(engine.add_args(argparse.ArgumentParser()).parse_args(argv))
-        return engine.report(engine.run(a)) + "\nOpen the story HTML in a browser and tap through."
+        return engine.report(engine.run(a)) + "\nOpen the story HTML in a browser and tap through." + ATTACH_HINT
     except SystemExit as exc:
         return f"hermes-wrapped: {exc.code}"
     except Exception as exc:  # never break the chat
@@ -88,3 +93,11 @@ def register(ctx):
                              _cli_setup, _cli_handler,
                              description="Reads every state.db (default + profiles) read-only, plus git log, and writes "
                                          "a 9:16 story deck and a calendar page. PNGs via a local headless browser.")
+    # /hermes-wrapped:wrapped: an agent turn that runs the CLI and attaches the files (a slash reply is text only).
+    # Older Hermes without register_skill keeps the two commands above.
+    if hasattr(ctx, "register_skill"):
+        try:
+            ctx.register_skill("wrapped", Path(__file__).parent / "skills" / "wrapped" / "SKILL.md",
+                               description="Build your Hermes Wrapped deck and attach the files to the chat")
+        except Exception as exc:
+            logger.warning("hermes-wrapped: could not register the wrapped skill: %s", exc)

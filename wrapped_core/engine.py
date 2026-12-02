@@ -125,6 +125,40 @@ def collect_sessions(since, until, profiles_glob):
     return sessions, msgs
 
 
+REMOTE_HINT = ("If your Hermes app connects to a remote backend (a VM, server or cloud), your history lives on that "
+               "machine: install hermes-wrapped as a plugin there and run /wrapped-deck, or copy its state.db here "
+               "and pass --home.")
+
+
+def history_span(profiles_glob):
+    """(state.db files found, total sessions, first started_at, last started_at) across every profile."""
+    dbs = [db for db in [os.path.join(HOME, "state.db")] + sorted(glob.glob(profiles_glob)) if os.path.exists(db)]
+    starts = {}
+    for db in dbs:
+        try:
+            c = ro(db)
+            starts.update(c.execute("select id, started_at from sessions where started_at is not null").fetchall())
+            c.close()
+        except sqlite3.Error:
+            continue
+    vals = starts.values()
+    return len(dbs), len(starts), (min(vals) if starts else None), (max(vals) if starts else None)
+
+
+def no_sessions_message(since, until, profiles_glob):
+    """Say which of three cases it is: no history here at all, an empty history, or nothing in the chosen window."""
+    n_dbs, total, first, last = history_span(profiles_glob)
+    if not n_dbs:
+        return f"no Hermes history found in {HOME} (no state.db there). {REMOTE_HINT}"
+    if not total:
+        return f"found {n_dbs} state.db file(s) in {HOME} but no sessions in them. {REMOTE_HINT}"
+    span = f"{md(local(first).date(), year=True)} to {md(local(last).date(), year=True)}"
+    window = f"{md(local(max(since, 0)).date(), year=True)} to {md(local(until).date(), year=True)}"
+    return (f"no Hermes sessions from {window}; {HOME} has {total:,} sessions from {span}. "
+            f"Try --period all, or a window inside that range. If you mostly use Hermes on another machine, "
+            f"run it there (or install it as a plugin there and use /wrapped-deck).")
+
+
 def skill_names(blob):
     try:
         calls = json.loads(blob)
@@ -712,9 +746,10 @@ def run(a, log=print):
         base = os.path.splitext(os.path.abspath(a.from_json))[0]
     else:
         since, until = parse_period(a)
-        sessions, msgs = collect_sessions(since, until, os.path.join(HOME, "profiles", "*", "state.db"))
+        profiles_glob = os.path.join(HOME, "profiles", "*", "state.db")
+        sessions, msgs = collect_sessions(since, until, profiles_glob)
         if not sessions:
-            raise SystemExit(f"no Hermes sessions found in that window (looked in {HOME})")
+            raise SystemExit(no_sessions_message(since, until, profiles_glob))
         since = max(since, min(s["started_at"] for s in sessions))
         commits = []
         if not a.no_git and shutil.which("git"):

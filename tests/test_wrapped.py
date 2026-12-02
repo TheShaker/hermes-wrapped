@@ -144,8 +144,32 @@ class WrappedTest(unittest.TestCase):
     def test_empty_home(self):
         empty = os.path.join(self.tmp, "empty")
         os.makedirs(empty, exist_ok=True)
-        with self.assertRaises(SystemExit):
+        with self.assertRaises(SystemExit) as cm:
             engine.run(args(empty, os.path.join(self.tmp, "o2")))
+        msg = str(cm.exception.code)
+        self.assertIn("no state.db", msg)
+        self.assertIn("remote backend", msg)  # the Desktop-to-VM case has to be named
+
+    def test_db_without_sessions(self):
+        bare = os.path.join(self.tmp, "bare")
+        os.makedirs(bare, exist_ok=True)
+        import sqlite3
+        c = sqlite3.connect(os.path.join(bare, "state.db"))
+        c.execute("create table sessions (id text, started_at real)")
+        c.commit(); c.close()
+        with self.assertRaises(SystemExit) as cm:
+            engine.run(args(bare, os.path.join(self.tmp, "o3")))
+        msg = str(cm.exception.code)
+        self.assertIn("no sessions in them", msg)
+        self.assertIn("--home", msg)
+
+    def test_window_without_sessions_names_the_real_span(self):
+        with self.assertRaises(SystemExit) as cm:
+            self.run_wrapped("--period", "year", "--year", "2001")
+        msg = str(cm.exception.code)
+        self.assertIn("no Hermes sessions from Jan 1, 2001", msg)
+        self.assertIn(f"{self.demo['sessions']:,} sessions from", msg)
+        self.assertIn("--period all", msg)
 
     def test_md_is_portable(self):
         self.assertEqual(engine.md("2026-11-06"), "Nov 6")
