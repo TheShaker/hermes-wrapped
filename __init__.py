@@ -1,4 +1,4 @@
-"""hermes-wrapped as a Hermes plugin: `hermes wrapped-deck` in a terminal, /wrapped-deck in any chat.
+"""hermes-wrapped-recap as a Hermes plugin: `hermes wrapped-deck` in a terminal, /wrapped-deck in any chat.
 
 Same engine as the standalone script (wrapped_core/). Local only: reads state.db files read-only, runs git log,
 and (terminal command only) a local headless browser for PNGs. No network, no model calls.
@@ -42,11 +42,11 @@ def _cli_handler(args):
         print(engine.report(engine.run(_apply_config(args))))
         return 0
     except SystemExit as exc:
-        print(f"hermes-wrapped: {exc.code}")
+        print(f"hermes-wrapped-recap: {exc.code}")
         return 1
     except Exception as exc:
-        logger.warning("hermes-wrapped failed: %s", exc)
-        print(f"hermes-wrapped: could not build your wrapped ({type(exc).__name__}: {exc})")
+        logger.warning("hermes-wrapped-recap failed: %s", exc)
+        print(f"hermes-wrapped-recap: could not build your wrapped ({type(exc).__name__}: {exc})")
         return 1
 
 
@@ -54,11 +54,11 @@ USAGE = ("/wrapped-deck            all time: story deck + calendar page (HTML)\n
          "/wrapped-deck 2026       a calendar year\n"
          "/wrapped-deck month      last 31 days (also: week)\n"
          "/wrapped-deck names      show real profile/repo names\n"
-         "/hermes-wrapped:wrapped  same, but the agent attaches the files to the chat\n"
+         "/hermes-wrapped-recap:wrapped  same, but the agent attaches the files to the chat\n"
          "PNG cards: run 'hermes wrapped-deck' in a terminal.")
 
 ATTACH_HINT = ("\nFiles are on the machine Hermes runs on. To get them attached here, "
-               "use /hermes-wrapped:wrapped (same arguments).")
+               "use /hermes-wrapped-recap:wrapped (same arguments).")
 
 
 def slash_wrapped(raw_args="", **_kw):
@@ -77,10 +77,10 @@ def slash_wrapped(raw_args="", **_kw):
         a = _apply_config(engine.add_args(argparse.ArgumentParser()).parse_args(argv))
         return engine.report(engine.run(a)) + "\nOpen the story HTML in a browser and tap through." + ATTACH_HINT
     except SystemExit as exc:
-        return f"hermes-wrapped: {exc.code}"
+        return f"hermes-wrapped-recap: {exc.code}"
     except Exception as exc:  # never break the chat
-        logger.warning("hermes-wrapped: /wrapped-deck failed: %s", exc)
-        return f"hermes-wrapped: could not read the history ({type(exc).__name__})."
+        logger.warning("hermes-wrapped-recap: /wrapped-deck failed: %s", exc)
+        return f"hermes-wrapped-recap: could not read the history ({type(exc).__name__})."
 
 
 def register(ctx):
@@ -93,11 +93,11 @@ def register(ctx):
                              _cli_setup, _cli_handler,
                              description="Reads every state.db (default + profiles) read-only, plus git log, and writes "
                                          "a 9:16 story deck and a calendar page. PNGs via a local headless browser.")
-    # /hermes-wrapped:wrapped: an agent turn that runs the CLI and attaches the files (a slash reply is text only).
+    # /hermes-wrapped-recap:wrapped: an agent turn that runs the CLI and attaches the files (a slash reply is text only).
     # Older Hermes without register_skill keeps the two commands above.
     if hasattr(ctx, "register_skill"):
         try:
             ctx.register_skill("wrapped", Path(__file__).parent / "skills" / "wrapped" / "SKILL.md",
                                description="Build your Hermes Wrapped deck and attach the files to the chat")
         except Exception as exc:
-            logger.warning("hermes-wrapped: could not register the wrapped skill: %s", exc)
+            logger.warning("hermes-wrapped-recap: could not register the wrapped skill: %s", exc)

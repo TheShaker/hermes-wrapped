@@ -126,7 +126,7 @@ def collect_sessions(since, until, profiles_glob):
 
 
 REMOTE_HINT = ("If your Hermes app connects to a remote backend (a VM, server or cloud), your history lives on that "
-               "machine: install hermes-wrapped as a plugin there and run /wrapped-deck, or copy its state.db here "
+               "machine: install hermes-wrapped-recap as a plugin there and run /wrapped-deck, or copy its state.db here "
                "and pass --home.")
 
 
@@ -717,7 +717,7 @@ def add_args(ap):
     g = ap.add_argument_group("output")
     g.add_argument("--format", choices=["both", "story", "calendar"], default="both",
                    help="story = tap-through 9:16 cards, calendar = one dashboard page")
-    g.add_argument("--out", default=None, help="output dir (default: HERMES_HOME/plugin-data/hermes-wrapped)")
+    g.add_argument("--out", default=None, help="output dir (default: HERMES_HOME/plugin-data/hermes-wrapped-recap)")
     g.add_argument("--metric", choices=["tokens", "sessions", "commits", "you"], default="tokens",
                    help="calendar metric used for the calendar PNG")
     g.add_argument("--no-png", action="store_true", help="HTML only, never start a headless browser")
@@ -757,7 +757,7 @@ def run(a, log=print):
             authors = None if a.all_authors else (git_identities(dirs, a.author) or None)
             commits, _ = collect_git(dirs, since, until, a.exclude_repo, authors, log)
         S = build(sessions, msgs, commits, since, until, a)
-        out = os.path.abspath(os.path.expanduser(a.out or os.path.join(HOME, "plugin-data", "hermes-wrapped")))
+        out = os.path.abspath(os.path.expanduser(a.out or os.path.join(HOME, "plugin-data", "hermes-wrapped-recap")))
         os.makedirs(out, exist_ok=True)
         base = os.path.join(out, f"wrapped-{a.period}-{dt.datetime.now():%Y%m%d}")
         with open(base + ".json", "w", encoding="utf-8") as f:

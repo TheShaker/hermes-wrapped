@@ -5,7 +5,7 @@ description: "Use when asked for a Hermes wrapped, recap or stats deck. Builds i
 
 # Hermes Wrapped: build and deliver
 
-The hermes-wrapped plugin is installed on the machine this agent runs on, so it reads the real history
+The hermes-wrapped-recap plugin is installed on the machine this agent runs on, so it reads the real history
 (every profile's state.db) wherever the chat client is. Your job is to run it and hand the files back
 as attachments, because the client may be on another computer and cannot open a backend path.
 
@@ -19,7 +19,7 @@ as attachments, because the client may be on another computer and cannot open a 
 2. Run it in the terminal: `hermes wrapped-deck --no-png [flags]`
 3. The output lists the files it wrote, one per line: `story     <path>  (14 cards)`, `calendar  <path>`,
    `json      <path>`, after a first summary line. Each path ends at `.html` / `.json`; ignore the card count.
-   If it printed `hermes-wrapped: ...` instead, relay that message and stop.
+   If it printed `hermes-wrapped-recap: ...` instead, relay that message and stop.
 4. Reply with the summary line, then one `MEDIA:<absolute path>` line each for the story HTML and the calendar
    HTML (and the PNGs when you made them: they sit in the folder named like the story HTML without `.html`).
    Do not attach the JSON unless asked. Tell the user to open the story and tap through.
