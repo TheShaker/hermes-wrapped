@@ -229,11 +229,18 @@ CSS = r"""
 html,body{margin:0;background:#06080f;color:#f3f5fb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 body{display:flex;justify-content:center;align-items:center;min-height:100dvh;padding:12px}
 body.embed{min-height:0;background:transparent;padding:0;justify-content:flex-start}
-.deck{position:relative;width:min(100%,440px,calc((100dvh - 24px) * 9 / 16));aspect-ratio:9/16;border-radius:22px;overflow:hidden;
+/* No script (a sanitized preview, a reader view): every card stacked, scroll through them. */
+.deck{position:relative;width:min(100%,440px);display:flex;flex-direction:column;gap:14px}
+.card{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:22px;container-type:size;
+ background:linear-gradient(165deg,var(--a),var(--b));box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+html:not(.js) body{align-items:flex-start}
+html:not(.js) .bars,html:not(.js) .hint{display:none}
+/* With script (html.js, set in <head>): one card at a time, tap through. */
+.js .deck{display:block;width:min(100%,440px,calc((100dvh - 24px) * 9 / 16));aspect-ratio:9/16;border-radius:22px;overflow:hidden;
  box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer}
-body.embed .deck{width:min(100%,400px)}
-.card{position:absolute;inset:0;container-type:size;background:linear-gradient(165deg,var(--a),var(--b));opacity:0;visibility:hidden;transition:opacity .35s}
-.card.on{opacity:1;visibility:visible}
+.js body.embed .deck{width:min(100%,400px)}
+.js .card{position:absolute;inset:0;border-radius:0;box-shadow:none;opacity:0;visibility:hidden;transition:opacity .35s}
+.js .card.on{opacity:1;visibility:visible}
 .card::before,.card::after{content:"";position:absolute;width:12cqw;height:12cqw;z-index:2;opacity:.6}
 .card::before{top:3.2cqw;left:3.2cqw;border-top:2px solid #fff;border-left:2px solid #fff;border-top-left-radius:4cqw}
 .card::after{bottom:3.2cqw;right:3.2cqw;border-bottom:2px solid #fff;border-right:2px solid #fff;border-bottom-right-radius:4cqw}
@@ -295,7 +302,7 @@ body.embed .deck{width:min(100%,400px)}
 .sum b.t{font-size:4.6cqw;font-family:inherit;word-break:break-word}
 [data-slug=summary] .kick{background:linear-gradient(90deg,#94bfff,#a98bff,#ff9f96);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:1;font-size:4.6cqw}
 .brand{position:absolute;z-index:2;left:8cqw;bottom:6.5cqw;font-size:2.9cqw;letter-spacing:.25em;opacity:.55}
-.rise{opacity:0}.on .rise{animation:rise .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 110ms + 80ms)}
+.js .rise{opacity:0}.js .on .rise{animation:rise .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 110ms + 80ms)}
 @keyframes rise{from{opacity:0;transform:translateY(5cqw)}to{opacity:1;transform:none}}
 .bars{position:absolute;z-index:5;top:3.5%;left:4%;right:4%;display:flex;gap:4px}
 .bars span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
@@ -304,7 +311,7 @@ body.embed .deck{width:min(100%,400px)}
 .still .bars,.still .hint{display:none}
 .still .rise,.still .card *{animation:none!important;opacity:1!important}
 body.still{padding:0;display:block;min-height:0}.still .deck{width:100vw;height:100vh;border-radius:0;box-shadow:none;aspect-ratio:auto}
-@media (prefers-reduced-motion:reduce){.card *{animation:none!important}.rise{opacity:1}}
+@media (prefers-reduced-motion:reduce){.card *{animation:none!important}.js .rise{opacity:1}}
 """
 
 JS = r"""
@@ -332,8 +339,10 @@ show(idx);if(!still)requestAnimationFrame(loop);document.body.dataset.ready=card
 def render_story(S):
     cards = build_cards(S)
     slugs = [re.search(r'data-slug="(\w+)"', c).group(1) for c in cards]  # type: ignore[union-attr]
+    title = "Hermes Wrapped" + (": " + e(S["meta"]["who"]) if S["meta"]["who"] else "")
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>Hermes Wrapped: {e(S["meta"]["who"])}</title><style>{CSS}</style></head><body>'
+            f'<title>{title}</title><script>document.documentElement.classList.add("js")</script>'
+            f'<style>{CSS}</style></head><body>'
             f'<div class="deck"><div class="bars"></div><div class="hint">TAP &rarr;</div>{"".join(cards)}</div>'
             f'<script>{JS}</script></body></html>'), slugs
 

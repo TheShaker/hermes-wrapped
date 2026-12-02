@@ -171,6 +171,20 @@ class WrappedTest(unittest.TestCase):
         self.assertIn(f"{self.demo['sessions']:,} sessions from", msg)
         self.assertIn("--period all", msg)
 
+    def test_story_readable_without_script(self):
+        # Hermes Desktop previews a remote backend's HTML with every <script> stripped; the deck must still show.
+        res, _ = self.run_wrapped("--format", "story")
+        with open(res["story"], encoding="utf-8") as f:
+            page = f.read()
+        css = page[page.index("<style>"):page.index("</style>")]
+        hiding = re.findall(r"([^{}]+)\{[^{}]*(?:opacity:0|visibility:hidden)[^{}]*\}", css)
+        for sel in hiding:
+            for part in sel.split(","):
+                part = part.strip()
+                if re.search(r"(^|\s)\.(card|rise)\b", part):
+                    self.assertTrue(part.startswith(".js ") or ".still" in part, f"hides without script: {part}")
+        self.assertIn('classList.add("js")', page[:page.index("<style>")])
+
     def test_md_is_portable(self):
         self.assertEqual(engine.md("2026-11-06"), "Nov 6")
         self.assertEqual(engine.md("2026-11-06", year=True), "Nov 6, 2026")
